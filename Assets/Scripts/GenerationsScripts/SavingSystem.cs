@@ -43,6 +43,12 @@ public class SavingSystem : MonoBehaviour
         File.WriteAllText(path, JsonUtility.ToJson(savedNetwork, true));
     }
 
+    public void DeleteData()
+    {
+        path = path = Path.Combine(Application.persistentDataPath, "best_brain.json");
+        File.Delete(path);
+    }
+
     public AgentResult LoadAllTimeBest()
     {
         SavedNetwork LoadedNetwork = new SavedNetwork();

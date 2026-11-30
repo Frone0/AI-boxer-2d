@@ -149,7 +149,8 @@ public class GenerationManager : MonoBehaviour
             StartTestMode();
             return;
         }
-        
+
+        UIManager.Instance.SetBestResult(AllTimeBest.Reward);
         StartNewGeneration();
     }
 

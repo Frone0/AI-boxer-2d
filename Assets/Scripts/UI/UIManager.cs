@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -5,6 +6,7 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] TMP_Text _GenCounterTxT;
     [SerializeField] TMP_Text _TimeSpeedTxT;
+    [SerializeField] TMP_Text _BestResultTxT;
 
     public static UIManager Instance;
 
@@ -22,5 +24,10 @@ public class UIManager : MonoBehaviour
     {
         float Rounded = Mathf.Round(Number * 10) / 10f;
         _TimeSpeedTxT.text = "Time Speed:" + Rounded.ToString() + "x";
+    }
+
+    public void SetBestResult(float result)
+    {
+        _BestResultTxT.text = "Best result: " + ((int)result).ToString();
     }
 }
