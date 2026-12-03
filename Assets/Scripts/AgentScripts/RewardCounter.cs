@@ -1,4 +1,5 @@
 using System;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,10 +13,12 @@ public class RewardCounter : MonoBehaviour
     public float _Reward = 0f;
     [SerializeField] float RewardFromHeadUp;
     [SerializeField] float RewardFromFeet;
+    [SerializeField] float RewardFromTorsoAngle;
+    [SerializeField] InputsControl inputsControl;
 
-    float RewardFromHitting;
-    float rewardFortime;
-    bool _ReachedTheFinish;
+    [SerializeField] float RewardFromHitting;
+    [SerializeField] float rewardFortime;
+    [SerializeField] bool _ReachedTheFinish;
     float time = 0f;
 
     float MaxDistanceToFinish;
@@ -26,12 +29,12 @@ public class RewardCounter : MonoBehaviour
     {
        finish = GenerationManager.Instance.Finish;
        MaxDistanceToFinish = Math.Abs(finish.transform.position.x - _Body.transform.position.x);
-
        PosXInLastStep = _Body.transform.position.x;
     }
 
     int LastFoot;
     float PosXInLastStep;
+
 
     void FixedUpdate()
     {
@@ -46,9 +49,9 @@ public class RewardCounter : MonoBehaviour
             RewardFromHeadUp -= 100f * Time.fixedDeltaTime;
         }
 
-        if(_Body.transform.rotation.z < -80f)
+        if (Mathf.DeltaAngle(0, _Body.transform.eulerAngles.z) < -80f)
         {
-            RewardFromHeadUp -= 300 * Time.fixedDeltaTime;
+            RewardFromTorsoAngle -= 300 * Time.fixedDeltaTime;
         }
 
         
@@ -74,10 +77,10 @@ public class RewardCounter : MonoBehaviour
             RewardFromFeet -= 300f * Time.fixedDeltaTime;
         }
 
-        if(time > 15f)
+        if(time > 20f)
         {
             _AIBrain.Died();
-            rewardFortime -= 1000;
+         //   rewardFortime -= 1000;
 
         }
     }
@@ -89,12 +92,22 @@ public class RewardCounter : MonoBehaviour
         _AIBrain.Died();
     }
 
+    public void Hit(float force)
+    {
+        RewardFromHitting += force * 1000 * inputsControl.DisToDummy;
+    }
+
     public void SetReward()
     {
         float distance = Math.Abs(finish.transform.position.x - _Body.transform.position.x);
 
         float RewardFromDistance = (MaxDistanceToFinish - distance) * 100;
-        _Reward = RewardFromDistance + (_ReachedTheFinish ? (4000 - time * 150) : 0) + RewardFromHeadUp + RewardFromFeet + rewardFortime; 
+        _Reward = RewardFromDistance //+ (_ReachedTheFinish ? (4000 - time * 150) : 0)
+         + RewardFromHeadUp 
+         + RewardFromFeet 
+         + rewardFortime
+         + RewardFromHitting
+         + RewardFromTorsoAngle; 
 
         if(_AIBrain.DebugData)
         {

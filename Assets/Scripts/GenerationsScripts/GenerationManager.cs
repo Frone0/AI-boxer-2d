@@ -28,6 +28,7 @@ public class GenerationManager : MonoBehaviour
     public static GenerationManager Instance;
 
     public GameObject Finish;
+    public GameObject Dummy;
 
     public List<AgentResult> results = new List<AgentResult>();
 

@@ -162,7 +162,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.012, y: -0.267, z: 0}
-  m_LocalScale: {x: 1.0183934, y: 1.0859492, z: 1}
+  m_LocalScale: {x: 1.1838824, y: 1.0859492, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5891885652391171888}
@@ -787,6 +787,7 @@ GameObject:
   - component: {fileID: 3544634442053202966}
   - component: {fileID: 8801947965844220385}
   - component: {fileID: 8215870077374741148}
+  - component: {fileID: 7416451387808941284}
   m_Layer: 6
   m_Name: HandRight
   m_TagString: Untagged
@@ -853,7 +854,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.09}
-  m_ConnectedAnchor: {x: 0.056000233, y: -0.7880002}
+  m_ConnectedAnchor: {x: 0.056000233, y: -0.788}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -909,6 +910,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.55, y: 0.48}
   m_EdgeRadius: 0
+--- !u!114 &7416451387808941284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238756743979336485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e92ffb1a781ace34da955968c623cf8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hand
+  SrikesCount: {fileID: 3136221390924171526}
+  rb: {fileID: 3544634442053202966}
+  IsRight: 1
 --- !u!1 &1261368765946132169
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,7 +1138,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.39}
-  m_ConnectedAnchor: {x: -0.5549998, y: 0.616}
+  m_ConnectedAnchor: {x: -0.6289195, y: 0.577}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -1256,7 +1272,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.39}
-  m_ConnectedAnchor: {x: 0, y: -0.87899995}
+  m_ConnectedAnchor: {x: 0, y: -0.879}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -1390,7 +1406,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.39}
-  m_ConnectedAnchor: {x: 0.27106237, y: -1.1753831}
+  m_ConnectedAnchor: {x: 0.25021827, y: -1.1753831}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -1474,8 +1490,8 @@ Transform:
   m_GameObject: {fileID: 3093481101454639617}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.176, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.00105, y: -1.176, z: 0}
+  m_LocalScale: {x: 1.0875, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4677577798321229446}
@@ -1524,7 +1540,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.6}
-  m_ConnectedAnchor: {x: 0, y: -0.576}
+  m_ConnectedAnchor: {x: -0.0010499954, y: -0.576}
   m_UseConnectedAnchor: 1
   m_UseMotor: 0
   m_Motor:
@@ -1578,7 +1594,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.75, y: 1.84}
+  m_Size: {x: 1, y: 1.84}
   m_EdgeRadius: 0
 --- !u!1 &3144934808523973462
 GameObject:
@@ -1793,7 +1809,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.39}
-  m_ConnectedAnchor: {x: -0.2550578, y: -1.1836102}
+  m_ConnectedAnchor: {x: -0.23357041, y: -1.1836102}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -2056,7 +2072,7 @@ Transform:
   m_GameObject: {fileID: 5561312181349188066}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.11, y: -0.874, z: 0}
+  m_LocalPosition: {x: 0.227, y: -0.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2090,7 +2106,7 @@ Transform:
   m_GameObject: {fileID: 5599423086432720495}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.02, y: -0.865, z: 0}
+  m_LocalPosition: {x: -1.15, y: -0.904, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2268,7 +2284,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.39}
-  m_ConnectedAnchor: {x: 0.5749998, y: 0.607}
+  m_ConnectedAnchor: {x: 0.63728726, y: 0.58100003}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -2905,7 +2921,7 @@ HingeJoint2D:
   m_BreakAction: 3
   m_AutoConfigureConnectedAnchor: 1
   m_Anchor: {x: 0, y: 0.39}
-  m_ConnectedAnchor: {x: 0, y: -0.8789999}
+  m_ConnectedAnchor: {x: 0, y: -0.87899995}
   m_UseConnectedAnchor: 1
   m_UseMotor: 1
   m_Motor:
@@ -3190,6 +3206,7 @@ GameObject:
   - component: {fileID: 6620364882288494505}
   - component: {fileID: 1457241224764895752}
   - component: {fileID: -1669484107710139778}
+  - component: {fileID: 3136221390924171526}
   m_Layer: 6
   m_Name: Boxer
   m_TagString: Untagged
@@ -3286,13 +3303,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd4cbe8dcb2e3d14a90071919f7f4fb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputsControl
-  _BodyPartsCount: 9
+  _BodyPartsCount: 13
   BodyPartsContainer: {fileID: 6620706880059778303}
   _Head: {fileID: 2639566319503856635}
   _Torso: {fileID: 5891885652391171888}
   LeftFootOnFloor: 0
   RightFootOnFloor: 0
   _Inputs: []
+  DisToDummy: 0
 --- !u!114 &-1669484107710139778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3312,6 +3330,23 @@ MonoBehaviour:
   _Reward: 0
   RewardFromHeadUp: 0
   RewardFromFeet: 0
+  inputsControl: {fileID: 1457241224764895752}
+  RewardFromHitting: 0
+  rewardFortime: 0
+  _ReachedTheFinish: 0
+--- !u!114 &3136221390924171526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8219857973674091740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38b47642abcfec14589900b0457ad742, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SrikesCount
+  rewardCounter: {fileID: -1669484107710139778}
 --- !u!1 &8726069529425197896
 GameObject:
   m_ObjectHideFlags: 0
@@ -3324,6 +3359,7 @@ GameObject:
   - component: {fileID: 6738789439843493961}
   - component: {fileID: 8372079898302946471}
   - component: {fileID: 837055391208617067}
+  - component: {fileID: 241699342588488244}
   m_Layer: 6
   m_Name: HandLeft
   m_TagString: Untagged
@@ -3446,6 +3482,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.55, y: 0.48}
   m_EdgeRadius: 0
+--- !u!114 &241699342588488244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8726069529425197896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e92ffb1a781ace34da955968c623cf8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hand
+  SrikesCount: {fileID: 3136221390924171526}
+  rb: {fileID: 6738789439843493961}
+  IsRight: 0
 --- !u!1 &8794872206030431351
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 public class InputsControl : MonoBehaviour
@@ -13,11 +14,17 @@ public class InputsControl : MonoBehaviour
     float MaxJointSpeed = 400;
 
     float time = 0;
+    Transform Dummy;
+    public float DisToDummy;
+    float MaxDisToDummy;
 
     void Awake()
     {
+        Dummy = GenerationManager.Instance.Dummy.transform;
+        MaxDisToDummy = math.abs(Dummy.position.x - _Torso.transform.position.x);
         _BodyPartsCount = BodyPartsContainer._BodyParts.Length;
-        _Inputs = new float[_BodyPartsCount * 2 + 7];
+        _Inputs = new float[_BodyPartsCount * 2 + 8];
+        
     }
 
     public void SetFootSensorData(bool state, bool IsRight)
@@ -53,5 +60,7 @@ public class InputsControl : MonoBehaviour
         _Inputs[_Inputs.Length - 5] = Mathf.Cos(time * 2f * Mathf.PI);
         _Inputs[_Inputs.Length - 6] = RightFootOnFloor ? 1 : 0;
         _Inputs[_Inputs.Length - 7] = LeftFootOnFloor ? 1 : 0;
+        DisToDummy = math.abs(Dummy.position.x - _Torso.transform.position.x);
+        _Inputs[_Inputs.Length - 8]  = Mathf.Clamp01(Mathf.InverseLerp(0, MaxDisToDummy, DisToDummy));
     }
 }

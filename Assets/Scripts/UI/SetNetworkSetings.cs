@@ -10,6 +10,24 @@ public class SetNetworkSetings : MonoBehaviour
    [SerializeField] SavingSystem savingSystem;
     int NeuronsPerLayer = 16;
 
+    public int[] DefData;
+
+    void Start()
+    {
+        ResetData();
+    }
+    
+    public void ResetData()
+    {
+        HiddenLayersSlider.value = DefData.Length;
+        NeuronsPerLayerSlider.value = DefData[0];
+        NeuronsPerLayer = DefData[0];
+
+        LayersCountChange(HiddenLayersSlider);
+        ChangeNeuronsPerLayerCount(NeuronsPerLayerSlider);
+    }
+    
+
     public void LayersCountChange(Slider slider)
     {
       networkData.NeironsPerLayer = new int[(int)slider.value];

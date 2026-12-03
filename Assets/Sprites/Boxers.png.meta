@@ -134,9 +134,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 26
-        y: 156
+        y: 157
         width: 6
-        height: 16
+        height: 15
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,7 +156,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 34
-        y: 146
+        y: 147
         width: 11
         height: 23
       alignment: 0
@@ -178,9 +178,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 47
-        y: 156
+        y: 157
         width: 6
-        height: 16
+        height: 15
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,9 +200,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 85
-        y: 156
+        y: 157
         width: 6
-        height: 16
+        height: 15
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,7 +222,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 34
-        y: 123
+        y: 124
         width: 4
         height: 23
       alignment: 0
@@ -244,9 +244,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 106
-        y: 156
+        y: 157
         width: 6
-        height: 16
+        height: 15
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -353,10 +353,10 @@ TextureImporter:
       name: Boxers_10
       rect:
         serializedVersion: 2
-        x: 159
-        y: 90
-        width: 66
-        height: 23
+        x: 177
+        y: 97
+        width: 16
+        height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -376,7 +376,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 41
-        y: 123
+        y: 124
         width: 4
         height: 23
       alignment: 0
@@ -398,7 +398,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 41
-        y: 119
+        y: 120
         width: 6
         height: 3
       alignment: 0
@@ -420,7 +420,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 34
-        y: 119
+        y: 120
         width: 6
         height: 3
       alignment: 0
@@ -442,7 +442,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 32
-        y: 169
+        y: 170
         width: 15
         height: 15
       alignment: 0
@@ -466,9 +466,9 @@ TextureImporter:
         x: 28
         y: 144
         width: 3
-        height: 12
+        height: 13
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -488,9 +488,9 @@ TextureImporter:
         x: 48
         y: 144
         width: 3
-        height: 12
+        height: 13
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -499,6 +499,358 @@ TextureImporter:
       bones: []
       spriteID: 692dec6b3d2ccc044a8121d74d978bf0
       internalID: 2040899901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_17
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 97
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93234bb88ee49c149b2160382ef4b946
+      internalID: -873037006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_18
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aa09987359d8ef418fe30b46d9e7751
+      internalID: -497179881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_19
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48cbd94867a5ce46862783d195ff2a3
+      internalID: 1241886993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_20
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 63
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e916f3881cd895478db02e39f4330ec
+      internalID: -1304336356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_21
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 63
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c282cf50ebc20af4cb303d12802d5d70
+      internalID: 994971366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_22
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 182
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6051a82e3789906498400016e1ad4c2e
+      internalID: 1125039822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_23
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf572f6739fc5a049bb16ee53b27f9ff
+      internalID: 1198155857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_24
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 154
+        width: 3
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 767f782c5fe29f641b3a43488ec8ed9c
+      internalID: 1654701555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_25
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 211
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12765697cc04ad54a873f76c07e5ef99
+      internalID: 149962443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_26
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 211
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dab952bc8d7bea46860b2ed432a5993
+      internalID: 1474345686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_27
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 195
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5453a9228f145d4c89e5c9337f62ad3
+      internalID: 1609118943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_28
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 188
+        width: 67
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b022d31141da0f4bba6b949f088c2cc
+      internalID: 915432297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_29
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 145
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7948a0bb0b9b1b54e9eb84ef3ab576dc
+      internalID: 2086479854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_30
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 126
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68fe621cd38951745a99c35060a7e61d
+      internalID: 801467852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_31
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 145
+        width: 153
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a1af3f65703fc43b4d7b1acf0f1aa9
+      internalID: 1276462897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boxers_32
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 197
+        width: 5
+        height: 2
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aba5db6f255cd9409ba114fdddc74df
+      internalID: 840137637
       vertices: []
       indices: 
       edges: []
@@ -526,8 +878,24 @@ TextureImporter:
       Boxers_14: -96414894
       Boxers_15: 1864273357
       Boxers_16: 2040899901
+      Boxers_17: -873037006
+      Boxers_18: -497179881
+      Boxers_19: 1241886993
       Boxers_2: 5827672867300772200
+      Boxers_20: -1304336356
+      Boxers_21: 994971366
+      Boxers_22: 1125039822
+      Boxers_23: 1198155857
+      Boxers_24: 1654701555
+      Boxers_25: 149962443
+      Boxers_26: 1474345686
+      Boxers_27: 1609118943
+      Boxers_28: 915432297
+      Boxers_29: 2086479854
       Boxers_3: -897891083464677609
+      Boxers_30: 801467852
+      Boxers_31: 1276462897
+      Boxers_32: 840137637
       Boxers_4: -2762740429749782496
       Boxers_5: 4219902461258747153
       Boxers_6: -1846162420377244979
