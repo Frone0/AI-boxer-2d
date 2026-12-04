@@ -16,14 +16,19 @@ public class InputsControl : MonoBehaviour
     float time = 0;
     Transform Dummy;
     public float DisToDummy;
-    float MaxDisToDummy;
+    public float MaxDisToDummy;
+
+    // Angle + speed per joint, plus the extra inputs set at the end of FixedUpdate.
+    // SavingSystem uses this too, so a save is matched to the right input count.
+    public const int ExtraInputs = 8;
+    public static int GetInputCount(int bodyPartsCount) => bodyPartsCount * 2 + ExtraInputs;
 
     void Awake()
     {
         Dummy = GenerationManager.Instance.Dummy.transform;
         MaxDisToDummy = math.abs(Dummy.position.x - _Torso.transform.position.x);
         _BodyPartsCount = BodyPartsContainer._BodyParts.Length;
-        _Inputs = new float[_BodyPartsCount * 2 + 8];
+        _Inputs = new float[GetInputCount(_BodyPartsCount)];
         
     }
 

@@ -7,6 +7,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] TMP_Text _GenCounterTxT;
     [SerializeField] TMP_Text _TimeSpeedTxT;
     [SerializeField] TMP_Text _BestResultTxT;
+    [SerializeField] GameObject Menu;
 
     public static UIManager Instance;
 
@@ -29,5 +30,10 @@ public class UIManager : MonoBehaviour
     public void SetBestResult(float result)
     {
         _BestResultTxT.text = "Best result: " + ((int)result).ToString();
+    }
+
+    public void OpenMenu()
+    {
+        Menu.SetActive(true);
     }
 }

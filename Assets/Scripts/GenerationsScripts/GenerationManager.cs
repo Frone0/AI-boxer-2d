@@ -31,26 +31,73 @@ public class GenerationManager : MonoBehaviour
     public GameObject Dummy;
 
     public List<AgentResult> results = new List<AgentResult>();
+    public List<AIBrain> Agents = new List<AIBrain>();
 
     public AgentResult AllTimeBest;
 
     public bool TestModeForNextGen;
+    bool isRunning;
+
+    public GameObject AgentPrefab => _AgentPrefab;
+    public int CurrentGeneration => _CurrentGeneration;
 
     void Awake()
     {
         Instance = this;
     }
 
+    // Load button: continue from the save that matches the current network settings.
     public void LoadSaving()
     {
-        AllTimeBest = savingSystem.LoadAllTimeBest();
-        _CurrentGeneration = 1;
-        results.Add(AllTimeBest);
+        AgentResult loaded = savingSystem.LoadAllTimeBest(out int savedGeneration);
+
+        if (loaded == null)
+        {
+            // No save for this network shape: train from scratch instead of crashing on results[0].
+            Debug.Log("Starting a new training run.");
+            _CurrentGeneration = 0;
+            StartNewGeneration();
+            return;
+        }
+
+        AllTimeBest = loaded;
+        _CurrentGeneration = Mathf.Max(1, savedGeneration);
+        results.Clear();
+        results.Add(loaded);
+        UIManager.Instance.SetBestResult(AllTimeBest.Reward);
         StartNewGeneration();
+    }
+
+    // Stop button: end the run completely and go back to the menu.
+    public void Stop()
+    {
+        // First, so no death below (or later this frame) can start a new generation.
+        isRunning = false;
+        TestModeForNextGen = false;
+
+        // Remove the agents directly instead of calling Died(),
+        // so they don't report results into a run that is being reset.
+        foreach (AIBrain agent in Agents)
+        {
+            if (agent == null) continue;          // already destroyed
+            agent.gameObject.SetActive(false);    // stop physics and scripts right now
+            Destroy(agent.gameObject);
+        }
+
+        Agents.Clear();
+        results.Clear();
+        _CountOfAliveAgents = 0;
+        AllTimeBest = null;
+        _CurrentGeneration = 0;
+
+        UIManager.Instance.SetBestResult(0);
+        UpdateUi();
+        UIManager.Instance.OpenMenu();
     }
 
     public void StartNewGeneration()
     {   
+        isRunning = true;
         for(int i = 0; i < _AgentsPerGeneration; i++)
         {
              GameObject newAgent = SpawnAgent();
@@ -84,7 +131,9 @@ public class GenerationManager : MonoBehaviour
     GameObject SpawnAgent()
     {
         _CountOfAliveAgents++;
-        return Instantiate(_AgentPrefab, transform.position, Quaternion.identity);
+        GameObject agent = Instantiate(_AgentPrefab, transform.position, Quaternion.identity);
+        Agents.Add(agent.GetComponent<AIBrain>());
+        return agent;
     }
 
     void SetAgentForVizualization(AIBrain brain)
@@ -152,6 +201,8 @@ public class GenerationManager : MonoBehaviour
         }
 
         UIManager.Instance.SetBestResult(AllTimeBest.Reward);
+
+        if(!isRunning) return;
         StartNewGeneration();
     }
 
@@ -162,6 +213,11 @@ public class GenerationManager : MonoBehaviour
 
     public void AgentDied(float reward,AIBrain brain)
     {
+        Agents.Remove(brain);
+
+        // After Stop(), ignore late deaths from the old run.
+        if (!isRunning) return;
+
         results.Add( new AgentResult{Reward = reward, Neirons =  GetNeironsFromBrain(brain)});
         _CountOfAliveAgents--;
 
@@ -173,9 +229,10 @@ public class GenerationManager : MonoBehaviour
 
     public Neuron[][] GetNeironsFromBrain(AIBrain brain)
     {
-        Neuron[][] CopyNeirons = new Neuron[brain.networkData.NeironsPerLayer.Length][];
+        // Use the brain's real size, not the settings asset: the sliders may have changed mid-run.
+        Neuron[][] CopyNeirons = new Neuron[brain._Neurons.Length][];
 
-        for(int i = 0; i < brain.networkData.NeironsPerLayer.Length; i++)
+        for(int i = 0; i < brain._Neurons.Length; i++)
         {
             CopyNeirons[i] = new Neuron[brain._Neurons[i].Length];
 

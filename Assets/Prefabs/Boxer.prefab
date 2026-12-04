@@ -3311,6 +3311,7 @@ MonoBehaviour:
   RightFootOnFloor: 0
   _Inputs: []
   DisToDummy: 0
+  MaxDisToDummy: 0
 --- !u!114 &-1669484107710139778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3330,10 +3331,19 @@ MonoBehaviour:
   _Reward: 0
   RewardFromHeadUp: 0
   RewardFromFeet: 0
+  RewardFromTorsoAngle: 0
   inputsControl: {fileID: 1457241224764895752}
   RewardFromHitting: 0
   rewardFortime: 0
   _ReachedTheFinish: 0
+  RewardForHeadUp: 100
+  PunishForHeadDown: 300
+  RewardForStepAhead: 50
+  PunishForBotFeetInAir: 100
+  PunishForInclinedSpine: 400
+  RewardForKickingDummyHeadFactor: 100
+  RewardForKickingDummyHeadMinimum: 100
+  RewardForPassedDistanceFactor: 100
 --- !u!114 &3136221390924171526
 MonoBehaviour:
   m_ObjectHideFlags: 0

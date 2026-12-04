@@ -18,7 +18,7 @@ public class SettingTheNetwork : MonoBehaviour
 
         for (int k = 0; k < inputs._Inputs.Length; k++)
         {
-            Vector3 pos = new Vector3(StartPoint.position.x, StartPoint.position.y - k * 100 - 500, 0);
+            Vector3 pos = new Vector3(StartPoint.position.x, StartPoint.position.y - k * 25, 0);
             GameObject obj = Instantiate(NeuronVisualPref, pos, transform.rotation, transform);
             _InputVisuals.Add(obj.GetComponent<NeuronVizualizer>());
         }
@@ -27,9 +27,10 @@ public class SettingTheNetwork : MonoBehaviour
         Neuron[][] Network = brain._Neurons;
         for (int i = 0; i < Network.Length; i++)
         {
-            float Xpos = StartPoint.position.x + (i + 1) * 450;
-            float distancebetweenY = Math.Clamp(1500 / Network[i].Length,100,200);
-            float YstartPointOffset = Math.Clamp(500 - Network[i].Length * 30,0,1000);
+            float Xpos = StartPoint.position.x + (i + 1) * 100;
+            float distancebetweenY = Math.Clamp(150 / Network[i].Length,30,70);
+            float YstartPointOffset = Math.Clamp(50 - Network[i].Length * 40,0,100);
+
             for (int j = 0; j < Network[i].Length; j++)
             {
                 float Ypos = StartPoint.position.y - j * distancebetweenY - YstartPointOffset;

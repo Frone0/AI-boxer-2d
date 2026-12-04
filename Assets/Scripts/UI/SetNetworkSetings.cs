@@ -12,21 +12,35 @@ public class SetNetworkSetings : MonoBehaviour
 
     public int[] DefData;
 
+    // PlayerPrefs keys: the last settings are remembered between launches,
+    // so the Load button finds the save for the shape you were actually using.
+    const string LayersKey = "Network_Layers";
+    const string NeuronsKey = "Network_NeuronsPerLayer";
+
     void Start()
     {
-        ResetData();
+        int layers  = PlayerPrefs.GetInt(LayersKey, DefData.Length);
+        int neurons = PlayerPrefs.GetInt(NeuronsKey, DefData[0]);
+        ApplySettings(layers, neurons);
     }
-    
+
+    // Reset button: back to the default network shape.
     public void ResetData()
     {
-        HiddenLayersSlider.value = DefData.Length;
-        NeuronsPerLayerSlider.value = DefData[0];
-        NeuronsPerLayer = DefData[0];
+        ApplySettings(DefData.Length, DefData[0]);
+    }
 
+    void ApplySettings(int layers, int neurons)
+    {
+        // Set the neuron count first: changing the layers slider rebuilds the array with it.
+        NeuronsPerLayer = neurons;
+        HiddenLayersSlider.value = layers;
+        NeuronsPerLayerSlider.value = neurons;
+
+        // Call directly too, in case a slider already had this value and fired no event.
         LayersCountChange(HiddenLayersSlider);
         ChangeNeuronsPerLayerCount(NeuronsPerLayerSlider);
     }
-    
 
     public void LayersCountChange(Slider slider)
     {
@@ -36,9 +50,12 @@ public class SetNetworkSetings : MonoBehaviour
         {
             networkData.NeironsPerLayer[i] = NeuronsPerLayer;
         }
+
+        SaveSettings();
     }
 
-    void ClearSaving()
+    // Deletes only the save for the current network shape.
+    public void ClearSaving()
     {
         savingSystem.DeleteData();
     }
@@ -52,5 +69,14 @@ public class SetNetworkSetings : MonoBehaviour
         {
             networkData.NeironsPerLayer[i] = NeuronsPerLayer;
         }
+
+        SaveSettings();
+    }
+
+    void SaveSettings()
+    {
+        PlayerPrefs.SetInt(LayersKey, (int)HiddenLayersSlider.value);
+        PlayerPrefs.SetInt(NeuronsKey, NeuronsPerLayer);
+        PlayerPrefs.Save();
     }
 }

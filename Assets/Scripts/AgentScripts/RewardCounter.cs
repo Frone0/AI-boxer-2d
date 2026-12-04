@@ -19,6 +19,17 @@ public class RewardCounter : MonoBehaviour
     [SerializeField] float RewardFromHitting;
     [SerializeField] float rewardFortime;
     [SerializeField] bool _ReachedTheFinish;
+
+    [Header("RewardsCount")]
+    [SerializeField] int RewardForHeadUp = 300;
+    [SerializeField] int PunishForHeadDown = 300;
+    [SerializeField] int RewardForStepAhead = 300;
+    [SerializeField] int PunishForBotFeetInAir = 100;
+    [SerializeField] int PunishForInclinedSpine = 300;
+    [SerializeField] int RewardForKickingDummyHeadFactor = 100;
+    [SerializeField] int RewardForKickingDummyHeadMinimum = 100;
+    [SerializeField] int RewardForPassedDistanceFactor = 100;
+
     float time = 0f;
 
     float MaxDistanceToFinish;
@@ -42,16 +53,21 @@ public class RewardCounter : MonoBehaviour
 
         if(_Head.transform.position.y > 0f)
         {
-            RewardFromHeadUp += 200f * Time.fixedDeltaTime;
+            RewardFromHeadUp += RewardForHeadUp * Time.fixedDeltaTime;
         }
         else
         {
-            RewardFromHeadUp -= 100f * Time.fixedDeltaTime;
+            RewardFromHeadUp -= PunishForHeadDown * Time.fixedDeltaTime;
         }
 
         if (Mathf.DeltaAngle(0, _Body.transform.eulerAngles.z) < -80f)
         {
-            RewardFromTorsoAngle -= 300 * Time.fixedDeltaTime;
+            RewardFromTorsoAngle -= PunishForInclinedSpine * Time.fixedDeltaTime;
+        }
+
+        if (Mathf.DeltaAngle(0, _Body.transform.eulerAngles.z) < -90f)
+        {
+            _AIBrain.Died();
         }
 
         
@@ -64,7 +80,7 @@ public class RewardCounter : MonoBehaviour
         {
             float x = _Body.transform.position.x;
             if(x - PosXInLastStep > 0.3f)
-                RewardFromFeet += 300;
+                RewardFromFeet += RewardForStepAhead;
                 PosXInLastStep = x;
 
             LastFoot = CurrentFoot;
@@ -74,7 +90,7 @@ public class RewardCounter : MonoBehaviour
 
         if(!L && !R)
         {
-            RewardFromFeet -= 300f * Time.fixedDeltaTime;
+            RewardFromFeet -= PunishForBotFeetInAir * Time.fixedDeltaTime;
         }
 
         if(time > 20f)
@@ -94,25 +110,18 @@ public class RewardCounter : MonoBehaviour
 
     public void Hit(float force)
     {
-        RewardFromHitting += force * 1000 * inputsControl.DisToDummy;
+        RewardFromHitting += RewardForKickingDummyHeadMinimum + force * RewardForKickingDummyHeadFactor;
     }
 
     public void SetReward()
     {
-        float distance = Math.Abs(finish.transform.position.x - _Body.transform.position.x);
-
-        float RewardFromDistance = (MaxDistanceToFinish - distance) * 100;
-        _Reward = RewardFromDistance //+ (_ReachedTheFinish ? (4000 - time * 150) : 0)
+        float distance = inputsControl.DisToDummy;
+        float RewardFromDistance = (inputsControl.MaxDisToDummy - distance) * RewardForPassedDistanceFactor;
+        _Reward = RewardFromDistance // + (_ReachedTheFinish ? (4000 - time * 150) : 0)
          + RewardFromHeadUp 
          + RewardFromFeet 
          + rewardFortime
          + RewardFromHitting
          + RewardFromTorsoAngle; 
-
-        if(_AIBrain.DebugData)
-        {
-            Debug.Log(_Reward);
-        }
-
     }
 }
